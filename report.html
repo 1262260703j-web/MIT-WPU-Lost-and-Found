@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report {{ item_type }} item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">LF</span><div><strong>MIT-WPU Lost & Found</strong><small>Kothrud, Pune</small></div></div></header>
+<main class="container form-main">
+    <a class="back" href="{{ url_for('home') }}">← Back to home</a>
+    <div class="form-panel">
+        <p class="eyebrow">{{ item_type }} REPORT</p>
+        <h1>{% if item_type == 'lost' %}Report something lost{% else %}Report something found{% endif %}</h1>
+        <p class="intro">Fill in the details so the item can be easier to identify.</p>
+        <form method="post">
+            <label>Item name
+                <input name="name" maxlength="80" required placeholder="Example: Blue water bottle">
+            </label>
+            <div class="two">
+                <label>Category
+                    <select name="category" required>
+                    {% for category in categories %}<option>{{ category }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label>Main colour
+                    <input name="color" required placeholder="Example: Blue">
+                </label>
+            </div>
+            <label>Description
+                <textarea name="description" required rows="4" placeholder="Describe identifying details..."></textarea>
+            </label>
+            <div class="two">
+                <label>Campus location
+                    <select name="location" required>
+                    {% for location in locations %}<option>{{ location }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label>Date
+                    <input name="date" type="date" required>
+                </label>
+            </div>
+            <label>Contact information
+                <input name="contact" required placeholder="Email or phone">
+            </label>
+            <button class="button {{ 'purple' if item_type == 'lost' else 'blue' }}" type="submit">Submit report</button>
+        </form>
+    </div>
+</main>
+<footer><p>MIT-WPU Lost & Found · Student project</p></footer>
+</body>
+</html>
